@@ -1,0 +1,28 @@
+# Private source documents (never upload to GitHub)
+reference-documents/
+
+# Python / FastAPI
+backend/.venv/
+backend/venv/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.db
+
+# React / Vite (Node)
+node_modules/
+frontend/dist/
+dist/
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+
+# Editor & OS files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
