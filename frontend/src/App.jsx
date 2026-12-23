@@ -7,11 +7,11 @@ import Currently from "./sections/Currently.jsx";
 import About from "./sections/About.jsx";
 import Skills from "./sections/Skills.jsx";
 import Projects from "./sections/Projects.jsx";
+import Experience from "./sections/Experience.jsx";
 import { PROFILE } from "./data/profile.js";
 
 // Temporary placeholders for sections coming next in Phase 3 & 4.
 const PLACEHOLDERS = [
-  { id: "experience", index: "04", title: "Experience" },
   { id: "academics", index: "05", title: "Academics" },
   { id: "leetcode", index: "06", title: "LeetCode" },
   { id: "contact", index: "07", title: "Contact" },
@@ -33,6 +33,7 @@ export default function App() {
         <About />
         <Skills />
         <Projects />
+        <Experience />
 
         {PLACEHOLDERS.map((item) => (
           <section key={item.id} id={item.id} className="section">
