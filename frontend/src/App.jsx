@@ -1,13 +1,14 @@
 import { useState } from "react";
 import Navbar from "./components/Navbar.jsx";
 import ContactModal from "./components/ContactModal.jsx";
+import TopographicBg from "./components/TopographicBg.jsx";
 import Hero from "./sections/Hero.jsx";
 import Currently from "./sections/Currently.jsx";
+import About from "./sections/About.jsx";
 import { PROFILE } from "./data/profile.js";
 
 // Temporary placeholders for sections coming next in Phase 3 & 4.
 const PLACEHOLDERS = [
-  { id: "about", index: "01", title: "About" },
   { id: "skills", index: "02", title: "Skills" },
   { id: "projects", index: "03", title: "Projects" },
   { id: "experience", index: "04", title: "Experience" },
@@ -23,11 +24,13 @@ export default function App() {
 
   return (
     <>
+      <TopographicBg />
       <Navbar />
 
-      <main>
+      <main className="page-content">
         <Hero onOpenContact={() => setContactOpen(true)} />
         <Currently />
+        <About />
 
         {PLACEHOLDERS.map((item) => (
           <section key={item.id} id={item.id} className="section">

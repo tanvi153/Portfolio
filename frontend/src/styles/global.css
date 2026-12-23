@@ -45,6 +45,11 @@ button {
 }
 
 /* ── Layout Helpers ─────────────────────────────────────── */
+.page-content {
+  position: relative;
+  z-index: 1;
+}
+
 .container {
   width: min(var(--container-max), calc(100% - 2.5rem));
   margin-inline: auto;

@@ -1,0 +1,82 @@
+/* ============================================================================
+ *  About — 2-Column Editorial Magazine Spread (Mobile-First)
+ * ============================================================================ */
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+.about-title {
+  margin-top: 0.75rem;
+  font-size: clamp(2.1rem, 4vw, 3.15rem);
+  line-height: 1.06;
+  letter-spacing: -0.01em;
+}
+
+.about-title .editorial-italic {
+  color: var(--color-accent);
+  font-size: 1.06em;
+  line-height: 1.04;
+}
+
+/* Lead paragraph uses Instrument Serif for an editorial magazine feel */
+.about-lead {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.38rem, 2.2vw, 1.72rem);
+  line-height: 1.38;
+  color: var(--color-text);
+}
+
+.about-paragraph {
+  margin: 1.1rem 0 0;
+  max-width: 60ch;
+  font-size: 0.97rem;
+  line-height: 1.72;
+  color: var(--color-text-secondary);
+}
+
+.about-facts {
+  margin: 1.9rem 0 0;
+  padding-top: 1.25rem;
+  border-top: var(--border-hairline);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.about-fact dt {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.about-fact dd {
+  margin: 0.25rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--color-text);
+}
+
+@media (max-width: 480px) {
+  .about-facts {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+}
+
+/* Desktop asymmetric magazine spread */
+@media (min-width: 900px) {
+  .about-grid {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.18fr);
+    gap: clamp(2.5rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+}
