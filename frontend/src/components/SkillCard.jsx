@@ -3,7 +3,6 @@ export default function SkillCard({ group }) {
   return (
     <article className="skill-card">
       <div className="skill-card-head">
-        <span className="skill-index">{group.index}</span>
         <h3 className="skill-title">{group.category}</h3>
       </div>
 

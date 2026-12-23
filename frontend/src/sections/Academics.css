@@ -1,0 +1,167 @@
+/* ============================================================================
+ *  Academics — Clean Editorial Degree Card with Average SGPA Callout
+ * ============================================================================ */
+
+.acad-head {
+  margin-bottom: 2.15rem;
+}
+
+.acad-heading {
+  margin-top: 0.55rem;
+  font-size: clamp(2rem, 3.8vw, 3rem);
+}
+
+.acad-heading .editorial-italic {
+  color: var(--color-accent);
+  font-size: 1.06em;
+}
+
+.acad-card {
+  display: grid;
+  grid-template-columns: 1fr;
+  border: var(--border-hairline);
+  border-radius: var(--radius-card);
+  background-color: rgba(240, 239, 234, 0.92);
+  overflow: hidden;
+}
+
+@media (min-width: 820px) {
+  .acad-card {
+    grid-template-columns: minmax(0, 1fr) 230px;
+  }
+}
+
+.acad-main {
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.acad-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  margin-bottom: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.acad-icon-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.acad-location {
+  color: var(--color-text-muted);
+}
+
+.acad-degree {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+  font-weight: 600;
+  text-transform: uppercase;
+  line-height: 1.15;
+}
+
+.acad-spec {
+  margin: 0.35rem 0 0;
+  font-size: clamp(1.15rem, 1.9vw, 1.38rem);
+  color: var(--color-accent);
+}
+
+.acad-institution {
+  margin: 0.45rem 0 0;
+  font-size: 0.96rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+.acad-coursework {
+  margin-top: 1.5rem;
+  padding-top: 1.2rem;
+  border-top: var(--border-hairline);
+}
+
+.acad-cw-label {
+  display: block;
+  margin-bottom: 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.acad-tags {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+}
+
+.acad-tag {
+  padding: 0.26rem 0.66rem;
+  border-radius: var(--radius-pill);
+  border: var(--border-hairline);
+  background-color: var(--color-bg);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--color-text);
+}
+
+/* Right SGPA editorial panel */
+.acad-score {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 1.5rem clamp(1.5rem, 3vw, 2rem);
+  border-top: var(--border-hairline);
+  background-color: var(--color-bg);
+}
+
+@media (min-width: 820px) {
+  .acad-score {
+    align-items: center;
+    text-align: center;
+    border-top: none;
+    border-left: var(--border-hairline);
+  }
+}
+
+.acad-score-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.acad-score-row {
+  margin-top: 0.35rem;
+  display: flex;
+  align-items: baseline;
+  gap: 0.3rem;
+}
+
+.acad-score-value {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 4vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-accent);
+}
+
+.acad-score-scale {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}

@@ -98,7 +98,6 @@ export default function ProjectCard({ project, onSelect }) {
       {/* Top dark editorial preview panel (mirrors Pinterest showcase contrast) */}
       <div className="project-preview">
         <div className="project-preview-top">
-          <span className="project-index">{project.index}</span>
           <span className={statusClass}>
             <span className="status-dot" aria-hidden="true" />
             {project.status}

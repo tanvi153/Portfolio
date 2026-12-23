@@ -7,7 +7,7 @@ export default function Experience() {
     <section id="experience" className="section experience">
       <div className="container">
         <div className="exp-section-head">
-          <span className="eyebrow">04 Experience</span>
+          <span className="eyebrow">Experience</span>
           <h2 className="display-heading exp-heading">
             Training <span className="editorial-italic">&amp; certifications</span>
           </h2>
@@ -24,7 +24,6 @@ export default function Experience() {
 
               <div className="exp-body">
                 <div className="exp-title-row">
-                  <span className="exp-index">{item.index}</span>
                   <div>
                     <h3 className="exp-role">{item.role}</h3>
                     <p className="exp-org">{item.organization}</p>

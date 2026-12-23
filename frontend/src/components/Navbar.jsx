@@ -72,16 +72,13 @@ export default function Navbar() {
           aria-label="Mobile navigation"
         >
           <div className="container mobile-nav-inner">
-            {NAV_LINKS.map((link, index) => (
+            {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 className="mobile-nav-link"
                 onClick={closeMenu}
               >
-                <span className="mobile-nav-index">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
                 <span>{link.label}</span>
               </a>
             ))}

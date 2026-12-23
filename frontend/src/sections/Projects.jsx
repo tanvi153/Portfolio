@@ -12,7 +12,7 @@ export default function Projects() {
     <section id="projects" className="section projects">
       <div className="container">
         <div className="projects-head">
-          <span className="eyebrow">03 Selected Work</span>
+          <span className="eyebrow">Selected Work</span>
           <h2 className="display-heading projects-heading">
             Projects <span className="editorial-italic">&amp; builds</span>
           </h2>

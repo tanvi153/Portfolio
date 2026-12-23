@@ -37,9 +37,7 @@ export default function ProjectModal({ project, onClose }) {
           <div className="pm-head">
             <div>
               <div className="pm-meta-row">
-                <span className="pm-index">
-                  {project.index} {project.category}
-                </span>
+                <span className="pm-index">{project.category}</span>
                 <span className={`pm-status status-${project.statusKey}`}>
                   <span className="status-dot" aria-hidden="true" />
                   {project.status}
@@ -73,12 +71,12 @@ export default function ProjectModal({ project, onClose }) {
 
           <div className="pm-sections">
             <div className="pm-block">
-              <span className="eyebrow">01 Problem Statement</span>
+              <span className="eyebrow">Problem Statement</span>
               <p>{project.problem}</p>
             </div>
 
             <div className="pm-block">
-              <span className="eyebrow">02 Proposed Solution</span>
+              <span className="eyebrow">Proposed Solution</span>
               <p>{project.solution}</p>
             </div>
 
@@ -88,7 +86,7 @@ export default function ProjectModal({ project, onClose }) {
             </div>
 
             <div className="pm-block">
-              <span className="eyebrow">03 Key Highlights</span>
+              <span className="eyebrow">Key Highlights</span>
               <ul className="pm-list">
                 {project.highlights.map((item) => (
                   <li key={item}>{item}</li>
@@ -97,7 +95,7 @@ export default function ProjectModal({ project, onClose }) {
             </div>
 
             <div className="pm-block">
-              <span className="eyebrow">04 Technical Stack</span>
+              <span className="eyebrow">Technical Stack</span>
               <ul className="pm-tags" aria-label="Technologies used">
                 {project.stack.map((tech) => (
                   <li key={tech} className="pm-tag">

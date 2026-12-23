@@ -8,13 +8,13 @@ import About from "./sections/About.jsx";
 import Skills from "./sections/Skills.jsx";
 import Projects from "./sections/Projects.jsx";
 import Experience from "./sections/Experience.jsx";
+import Academics from "./sections/Academics.jsx";
 import { PROFILE } from "./data/profile.js";
 
-// Temporary placeholders for sections coming next in Phase 3 & 4.
+// Temporary placeholders for sections coming next.
 const PLACEHOLDERS = [
-  { id: "academics", index: "05", title: "Academics" },
-  { id: "leetcode", index: "06", title: "LeetCode" },
-  { id: "contact", index: "07", title: "Contact" },
+  { id: "leetcode", title: "LeetCode" },
+  { id: "contact", title: "Contact" },
 ];
 
 export default function App() {
@@ -34,11 +34,12 @@ export default function App() {
         <Skills />
         <Projects />
         <Experience />
+        <Academics />
 
         {PLACEHOLDERS.map((item) => (
           <section key={item.id} id={item.id} className="section">
             <div className="container">
-              <span className="eyebrow">{item.index} Coming Next</span>
+              <span className="eyebrow">Coming Next</span>
               <h2
                 className="display-heading"
                 style={{ fontSize: "clamp(1.8rem, 3.5vw, 2.6rem)", marginTop: "0.4rem" }}

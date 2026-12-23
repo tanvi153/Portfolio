@@ -1,6 +1,6 @@
 // Personal introduction copy — grounded in verified background, easy to edit anytime.
 export const ABOUT = {
-  eyebrow: "01 About Me",
+  eyebrow: "About Me",
   lead:
     "I'm a 3rd-year B.Tech Computer Science student specializing in Artificial Intelligence and Machine Learning at PIET, focused on building software that moves beyond notebooks and solves real problems.",
   paragraphs: [
