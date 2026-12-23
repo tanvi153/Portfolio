@@ -1,0 +1,130 @@
+/* ============================================================================
+ *  CertificateModal — Auto-Sized Rounded Viewer Matching Each Image's Ratio
+ * ============================================================================ */
+
+.cm-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  background-color: rgba(23, 23, 21, 0.62);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+/* fit-content hugs portrait certificates tightly and widens cleanly for landscape */
+.cm-card {
+  width: fit-content;
+  min-width: min(320px, 92vw);
+  max-width: min(92vw, 920px);
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+.cm-scroll {
+  overflow-y: auto;
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+}
+
+.cm-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding-bottom: 0.9rem;
+  border-bottom: var(--border-hairline);
+}
+
+.cm-title {
+  margin-top: 0.2rem;
+  font-size: clamp(1.12rem, 2.1vw, 1.45rem);
+  line-height: 1.15;
+}
+
+.cm-issuer {
+  margin: 0.25rem 0 0;
+  font-size: 0.84rem;
+  color: var(--color-text-secondary);
+}
+
+.cm-close-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: var(--border-hairline);
+  background-color: transparent;
+  color: var(--color-text-secondary);
+  flex-shrink: 0;
+  transition: border-color var(--ease-calm), color var(--ease-calm);
+}
+
+.cm-close-btn:hover {
+  border-color: var(--color-text);
+  color: var(--color-text);
+}
+
+.cm-stage {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: center;
+  border-radius: 12px;
+  overflow: hidden;
+  border: var(--border-hairline);
+  background-color: var(--color-bg);
+}
+
+.cm-img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(84vw, 840px);
+  max-height: 68vh;
+}
+
+/* Exact landscape box sized to image ratio for the 90° clockwise scan */
+.cm-rotated-frame {
+  position: relative;
+  height: min(64vh, 520px);
+  max-width: min(84vw, 840px);
+  aspect-ratio: 1574 / 1140;
+  container-type: size;
+  overflow: hidden;
+}
+
+@media (max-width: 680px) {
+  .cm-rotated-frame {
+    width: min(84vw, 600px);
+    height: auto;
+  }
+}
+
+.cm-img-rotated {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  max-width: none;
+  max-height: none;
+  width: 100cqh;
+  height: 100cqw;
+  transform: translate(-50%, -50%) rotate(-90deg);
+}
+
+.cm-actions {
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: var(--border-hairline);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}

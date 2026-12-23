@@ -1,8 +1,13 @@
-import { Award } from "lucide-react";
+import { useState } from "react";
+import { Award, ArrowUpRight } from "lucide-react";
+import CertificateModal from "../components/CertificateModal.jsx";
 import { CERTIFICATIONS, EXPERIENCES } from "../data/experience.js";
 import "./Experience.css";
 
 export default function Experience() {
+  // Local state: holds whichever certificate the visitor wants to preview.
+  const [selectedCert, setSelectedCert] = useState(null);
+
   return (
     <section id="experience" className="section experience">
       <div className="container">
@@ -37,12 +42,23 @@ export default function Experience() {
                     <li key={point}>{point}</li>
                   ))}
                 </ul>
+
+                {item.certificate && (
+                  <button
+                    type="button"
+                    className="cert-view-btn exp-cert-btn"
+                    onClick={() => setSelectedCert(item.certificate)}
+                  >
+                    <span>View Credential</span>
+                    <ArrowUpRight size={14} aria-hidden="true" />
+                  </button>
+                )}
               </div>
             </article>
           ))}
         </div>
 
-        {/* Certifications */}
+        {/* Certifications (2x2 balanced grid) */}
         <div className="cert-group">
           <div className="cert-head">
             <Award size={16} aria-hidden="true" />
@@ -59,11 +75,27 @@ export default function Experience() {
                 <h3 className="cert-title">{cert.title}</h3>
                 <p className="exp-org">{cert.issuer}</p>
                 <p className="exp-summary">{cert.summary}</p>
+
+                {cert.certificate && (
+                  <button
+                    type="button"
+                    className="cert-view-btn cert-card-btn"
+                    onClick={() => setSelectedCert(cert.certificate)}
+                  >
+                    <span>View Credential</span>
+                    <ArrowUpRight size={14} aria-hidden="true" />
+                  </button>
+                )}
               </article>
             ))}
           </div>
         </div>
       </div>
+
+      <CertificateModal
+        certificate={selectedCert}
+        onClose={() => setSelectedCert(null)}
+      />
     </section>
   );
 }
