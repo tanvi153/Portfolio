@@ -129,34 +129,36 @@
   color: var(--color-text-secondary);
 }
 
-/* Single uncrowded footer line: link left, Details → right */
+/* Clean footer row: GitHub + Demo left, Details → right */
 .project-footer {
   margin-top: auto;
   padding-top: 1rem;
   border-top: var(--border-hairline);
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
+  gap: 0.45rem;
 }
 
 .project-footer-links {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.4rem;
 }
 
 .project-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.28rem;
-  padding: 0.38rem 0.76rem;
+  gap: 0.24rem;
+  padding: 0.34rem 0.64rem;
   border-radius: var(--radius-pill);
   border: 1px solid var(--color-text);
   font-family: var(--font-mono);
-  font-size: 0.67rem;
+  font-size: 0.63rem;
   font-weight: 500;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.025em;
   text-transform: uppercase;
   color: var(--color-text);
   white-space: nowrap;

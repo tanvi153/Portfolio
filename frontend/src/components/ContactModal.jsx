@@ -105,7 +105,7 @@ export default function ContactModal({ isOpen, onClose, recipientEmail }) {
 
         <p className="modal-sub">
           Write your message below and it will open your email app pre-filled to send directly to{" "}
-          <strong>{recipientEmail}</strong>.
+          <strong>Tanvi Singla</strong>.
         </p>
 
         <div className="modal-email-strip">

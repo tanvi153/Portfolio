@@ -39,13 +39,8 @@ export default function Navbar() {
           ))}
         </nav>
 
-        {/* Right: contact shortcut (desktop) + menu button (mobile) */}
+        {/* Right: menu button (mobile only) */}
         <div className="nav-actions">
-          <a href="#contact" className="btn btn-primary nav-contact-btn">
-            <span>Contact</span>
-            <ArrowRight size={14} aria-hidden="true" />
-          </a>
-
           <button
             type="button"
             className="btn btn-primary nav-menu-btn"

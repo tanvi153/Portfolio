@@ -128,16 +128,18 @@ export default function ProjectCard({ project, onSelect }) {
               <span className="project-link muted">Repo soon</span>
             )}
 
-            {project.liveUrl && (
+            {project.liveUrl ? (
               <a
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="project-link primary"
               >
-                <span>Live</span>
+                <span>Demo</span>
                 <ArrowUpRight size={13} aria-hidden="true" />
               </a>
+            ) : (
+              <span className="project-link muted">Demo soon</span>
             )}
           </div>
 

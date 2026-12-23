@@ -10,5 +10,4 @@ export const NAV_LINKS = [
   { label: "Projects", href: "#projects" },
   { label: "Experience", href: "#experience" },
   { label: "Academics", href: "#academics" },
-  { label: "LeetCode", href: "#leetcode" },
 ];
