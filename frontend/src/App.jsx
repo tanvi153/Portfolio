@@ -5,11 +5,11 @@ import TopographicBg from "./components/TopographicBg.jsx";
 import Hero from "./sections/Hero.jsx";
 import Currently from "./sections/Currently.jsx";
 import About from "./sections/About.jsx";
+import Skills from "./sections/Skills.jsx";
 import { PROFILE } from "./data/profile.js";
 
 // Temporary placeholders for sections coming next in Phase 3 & 4.
 const PLACEHOLDERS = [
-  { id: "skills", index: "02", title: "Skills" },
   { id: "projects", index: "03", title: "Projects" },
   { id: "experience", index: "04", title: "Experience" },
   { id: "academics", index: "05", title: "Academics" },
@@ -31,6 +31,7 @@ export default function App() {
         <Hero onOpenContact={() => setContactOpen(true)} />
         <Currently />
         <About />
+        <Skills />
 
         {PLACEHOLDERS.map((item) => (
           <section key={item.id} id={item.id} className="section">
