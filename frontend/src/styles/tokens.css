@@ -1,0 +1,54 @@
+/* ============================================================================
+ *  Design Tokens — Single Source of Truth for Our Editorial Visual System
+ *  Change a value here and every component using that variable updates!
+ * ============================================================================ */
+
+:root {
+  /* ── Colors (60–30–10 rule) ───────────────────────────── */
+  --color-bg: #e6e5df;          /* 60%: warm stone canvas */
+  --color-surface: #f0efea;     /* soft alabaster cards / sheets */
+  --color-border: #cecdc6;      /* thin hairline dividers */
+  --color-border-strong: #b4b3ab;
+
+  --color-text: #171715;        /* 30%: deep charcoal ink & buttons */
+  --color-text-secondary: #575751;
+  --color-text-muted: #6e6e66;
+
+  --color-accent: #234e3f;      /* 10%: deep forest green */
+  --color-accent-hover: #1a3b2f;
+  --color-accent-soft: rgba(35, 78, 63, 0.1);
+  --color-accent-ink: #f4f3ee;
+
+  /* ── Muted Status Colors (never neon) ─────────────────── */
+  --status-done: #234e3f;
+  --status-done-bg: rgba(35, 78, 63, 0.1);
+  --status-progress: #9a6324;
+  --status-progress-bg: rgba(154, 99, 36, 0.12);
+  --status-planned: #6e6e66;
+  --status-planned-bg: rgba(110, 110, 102, 0.12);
+
+  /* ── Typography ───────────────────────────────────────── */
+  --font-display: "Oswald", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* ── Spacing Scale ────────────────────────────────────── */
+  --space-xs: 0.5rem;    /* 8px */
+  --space-sm: 1rem;      /* 16px */
+  --space-md: 1.5rem;    /* 24px */
+  --space-lg: 2.5rem;    /* 40px */
+  --space-xl: 4rem;      /* 64px */
+  --space-2xl: 5.5rem;   /* 88px */
+
+  /* ── Layout & Shapes ──────────────────────────────────── */
+  --container-max: 1160px;
+  --nav-height: 72px;
+  --border-hairline: 1px solid var(--color-border);
+  --radius-sharp: 6px;
+  --radius-card: 20px;
+  --radius-pill: 999px;
+
+  /* ── Calm Transitions ─────────────────────────────────── */
+  --ease-calm: 220ms ease;
+}
