@@ -1,0 +1,198 @@
+/* ============================================================================
+ *  ContactModal — Editorial Pop-Up Dialog for Direct Email
+ * ============================================================================ */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  background-color: rgba(23, 23, 21, 0.56);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+.modal-card {
+  width: min(560px, 100%);
+  max-height: min(90vh, 760px);
+  overflow-y: auto;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-card);
+  padding: clamp(1.4rem, 3vw, 2rem);
+}
+
+.modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.modal-title {
+  margin-top: 0.25rem;
+  font-size: clamp(1.8rem, 3vw, 2.3rem);
+  line-height: 1;
+}
+
+.modal-title .editorial-italic {
+  color: var(--color-accent);
+}
+
+.modal-close-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: var(--border-hairline);
+  background-color: transparent;
+  color: var(--color-text-secondary);
+  transition: border-color var(--ease-calm), color var(--ease-calm);
+}
+
+.modal-close-btn:hover {
+  border-color: var(--color-text);
+  color: var(--color-text);
+}
+
+.modal-sub {
+  margin: 0.85rem 0 0;
+  font-size: 0.92rem;
+  color: var(--color-text-secondary);
+}
+
+.modal-email-strip {
+  margin-top: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 0.85rem;
+  background-color: var(--color-bg);
+  border: var(--border-hairline);
+  border-radius: 10px;
+}
+
+.modal-email-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--color-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.modal-email-text svg {
+  color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+.modal-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.32rem 0.68rem;
+  border-radius: var(--radius-pill);
+  border: var(--border-hairline);
+  background-color: var(--color-surface);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  flex-shrink: 0;
+  transition: border-color var(--ease-calm), color var(--ease-calm);
+}
+
+.modal-copy-btn:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.modal-form {
+  margin-top: 1.2rem;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.modal-form-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.9rem;
+}
+
+@media (min-width: 520px) {
+  .modal-form-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.modal-field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.modal-field span {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.modal-field input,
+.modal-field textarea {
+  width: 100%;
+  padding: 0.68rem 0.85rem;
+  border-radius: 10px;
+  border: var(--border-hairline);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  transition: border-color var(--ease-calm);
+}
+
+.modal-field textarea {
+  resize: vertical;
+  min-height: 104px;
+}
+
+.modal-field input:focus,
+.modal-field textarea:focus {
+  outline: none;
+  border-color: var(--color-accent);
+}
+
+.modal-feedback {
+  margin: 0;
+  padding: 0.65rem 0.85rem;
+  border-radius: 10px;
+  background-color: var(--color-accent-soft);
+  border: 1px solid rgba(35, 78, 63, 0.25);
+  font-size: 0.84rem;
+  color: var(--color-accent);
+}
+
+.modal-actions {
+  margin-top: 0.35rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.modal-submit-btn svg {
+  transition: transform var(--ease-calm);
+}
+
+.modal-submit-btn:hover svg {
+  transform: translateX(3px);
+}

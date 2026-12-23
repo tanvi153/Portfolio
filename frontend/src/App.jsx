@@ -1,7 +1,10 @@
+import { useState } from "react";
 import Navbar from "./components/Navbar.jsx";
+import ContactModal from "./components/ContactModal.jsx";
+import Hero from "./sections/Hero.jsx";
+import { PROFILE } from "./data/profile.js";
 
-// Temporary placeholder sections so we can test Navbar scrolling on Day 9.
-// We will replace each one with its real component day by day.
+// Temporary placeholders for sections coming next in Phase 3 & 4.
 const PLACEHOLDERS = [
   { id: "about", index: "01", title: "About" },
   { id: "skills", index: "02", title: "Skills" },
@@ -13,26 +16,16 @@ const PLACEHOLDERS = [
 ];
 
 export default function App() {
+  // Lifted state: App owns whether the Contact pop-up modal is open,
+  // so Hero (and any future button) can trigger it via props.
+  const [contactOpen, setContactOpen] = useState(false);
+
   return (
     <>
       <Navbar />
 
       <main>
-        <section id="home" className="container" style={{ paddingBlock: "4.5rem" }}>
-          <span className="eyebrow">Day 09 // Navigation Header</span>
-          <h1
-            className="display-heading"
-            style={{ fontSize: "clamp(2.6rem, 6vw, 4.4rem)", marginTop: "0.75rem" }}
-          >
-            Hey, I&apos;m <span className="editorial-italic">Tanvi</span> —
-            <br />
-            AI/ML &amp; Backend Developer
-          </h1>
-          <p style={{ color: "var(--color-text-secondary)", maxWidth: "52ch", marginTop: "1rem" }}>
-            Try clicking links in the top bar (or resize narrower than 900px to
-            test the Menu drawer and Escape key).
-          </p>
-        </section>
+        <Hero onOpenContact={() => setContactOpen(true)} />
 
         {PLACEHOLDERS.map((item) => (
           <section key={item.id} id={item.id} className="section">
@@ -48,6 +41,12 @@ export default function App() {
           </section>
         ))}
       </main>
+
+      <ContactModal
+        isOpen={contactOpen}
+        onClose={() => setContactOpen(false)}
+        recipientEmail={PROFILE.email}
+      />
     </>
   );
 }
