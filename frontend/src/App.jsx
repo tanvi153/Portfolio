@@ -2,6 +2,7 @@ import { useState } from "react";
 import Navbar from "./components/Navbar.jsx";
 import ContactModal from "./components/ContactModal.jsx";
 import Hero from "./sections/Hero.jsx";
+import Currently from "./sections/Currently.jsx";
 import { PROFILE } from "./data/profile.js";
 
 // Temporary placeholders for sections coming next in Phase 3 & 4.
@@ -26,6 +27,7 @@ export default function App() {
 
       <main>
         <Hero onOpenContact={() => setContactOpen(true)} />
+        <Currently />
 
         {PLACEHOLDERS.map((item) => (
           <section key={item.id} id={item.id} className="section">
