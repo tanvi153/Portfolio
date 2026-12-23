@@ -13,8 +13,8 @@ export const PROFILE = {
   // Verified highlights only — no invented statistics.
   highlights: [
     { value: "2028", label: "B.Tech CSE (AI & ML)" },
+    { value: "3", label: "45-Day Programs Completed" },
     { value: "7.95", label: "Average SGPA / 10" },
     { value: "3", label: "Active Projects" },
-    { value: "3", label: "45-Day Programs Completed" },
   ],
 };

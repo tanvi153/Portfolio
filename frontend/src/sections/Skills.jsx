@@ -7,7 +7,7 @@ export default function Skills() {
     <section id="skills" className="section skills">
       <div className="container">
         <div className="skills-head">
-          <span className="eyebrow">02 // Technical Skills</span>
+          <span className="eyebrow">02 Technical Skills</span>
           <h2 className="display-heading skills-heading">
             Tools I build <span className="editorial-italic">with</span>
           </h2>

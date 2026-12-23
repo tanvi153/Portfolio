@@ -17,7 +17,7 @@ export const CURRENTLY_ITEMS = [
   {
     label: "Improving",
     title: "Improving Problem-Solving & Algorithms",
-    detail: "Strengthening computational thinking through DSA in C++ and Python.",
+    detail: "Strengthening computational thinking through DSA in C++.",
   },
   {
     label: "Seeking",

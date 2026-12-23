@@ -6,11 +6,11 @@ import Hero from "./sections/Hero.jsx";
 import Currently from "./sections/Currently.jsx";
 import About from "./sections/About.jsx";
 import Skills from "./sections/Skills.jsx";
+import Projects from "./sections/Projects.jsx";
 import { PROFILE } from "./data/profile.js";
 
 // Temporary placeholders for sections coming next in Phase 3 & 4.
 const PLACEHOLDERS = [
-  { id: "projects", index: "03", title: "Projects" },
   { id: "experience", index: "04", title: "Experience" },
   { id: "academics", index: "05", title: "Academics" },
   { id: "leetcode", index: "06", title: "LeetCode" },
@@ -32,11 +32,12 @@ export default function App() {
         <Currently />
         <About />
         <Skills />
+        <Projects />
 
         {PLACEHOLDERS.map((item) => (
           <section key={item.id} id={item.id} className="section">
             <div className="container">
-              <span className="eyebrow">{item.index} // Coming Next</span>
+              <span className="eyebrow">{item.index} Coming Next</span>
               <h2
                 className="display-heading"
                 style={{ fontSize: "clamp(1.8rem, 3.5vw, 2.6rem)", marginTop: "0.4rem" }}

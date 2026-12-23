@@ -1,0 +1,201 @@
+/* ============================================================================
+ *  ProjectCard — Refined Vertical Showcase Card (Airy Proportions)
+ * ============================================================================ */
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: var(--border-hairline);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background-color: rgba(240, 239, 234, 0.94);
+  transition: transform var(--ease-calm), border-color var(--ease-calm);
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-border-strong);
+}
+
+.project-card-clickable {
+  cursor: pointer;
+}
+
+/* Richer dark preview panel for balanced vertical height */
+.project-preview {
+  position: relative;
+  height: 180px;
+  padding: 1.15rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(155deg, #222320 0%, #171715 100%);
+  color: #e6e5df;
+  overflow: hidden;
+}
+
+.project-preview-top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.project-index {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: rgba(230, 229, 223, 0.65);
+}
+
+.project-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+  padding: 0.25rem 0.62rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  font-weight: 500;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+  background-color: rgba(230, 229, 223, 0.1);
+  color: #e6e5df;
+  border: 1px solid rgba(230, 229, 223, 0.18);
+  white-space: nowrap;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: currentColor;
+  flex-shrink: 0;
+}
+
+.status-progress .status-dot {
+  background-color: #d9a456;
+}
+
+.status-done .status-dot {
+  background-color: #639a87;
+}
+
+.status-planned .status-dot {
+  background-color: #9b9a92;
+}
+
+.project-art {
+  position: absolute;
+  inset: auto 0 -4px 0;
+  width: 100%;
+  height: 142px;
+  opacity: 0.92;
+  pointer-events: none;
+}
+
+/* Spacious editorial body */
+.project-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.5rem 1.45rem 1.35rem;
+}
+
+.project-category {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.project-title {
+  margin: 0.45rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+  line-height: 1.18;
+}
+
+.project-summary {
+  margin: 0.72rem 0 1.45rem;
+  font-size: 0.89rem;
+  line-height: 1.62;
+  color: var(--color-text-secondary);
+}
+
+/* Single uncrowded footer line: link left, Details → right */
+.project-footer {
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: var(--border-hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.project-footer-links {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 0.38rem 0.76rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-text);
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--color-text);
+  white-space: nowrap;
+  transition: background-color var(--ease-calm), color var(--ease-calm),
+    border-color var(--ease-calm);
+}
+
+.project-link:hover:not(.muted) {
+  background-color: var(--color-text);
+  color: var(--color-bg);
+}
+
+.project-link.primary {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+
+.project-link.muted {
+  border-style: dashed;
+  border-color: var(--color-border-strong);
+  color: var(--color-text-muted);
+}
+
+.project-details-btn {
+  padding: 0.35rem 0.2rem;
+  border: none;
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  white-space: nowrap;
+  transition: transform var(--ease-calm), opacity var(--ease-calm);
+}
+
+.project-details-btn:hover {
+  transform: translateX(3px);
+  opacity: 0.85;
+}

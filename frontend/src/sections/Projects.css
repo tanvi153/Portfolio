@@ -1,0 +1,44 @@
+/* ============================================================================
+ *  Projects — Spacious 1×4 Vertical Showcase (Wide Desktop) / 2×2 / 1-Col
+ * ============================================================================ */
+
+.projects-head {
+  margin-bottom: 2.35rem;
+}
+
+.projects-heading {
+  margin-top: 0.55rem;
+  font-size: clamp(2rem, 3.8vw, 3rem);
+}
+
+.projects-heading .editorial-italic {
+  color: var(--color-accent);
+  font-size: 1.06em;
+}
+
+/* Give the 4-across row generous horizontal room so cards never feel cramped */
+@media (min-width: 1200px) {
+  .projects .container {
+    width: min(1480px, calc(100% - 3rem));
+  }
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 680px) {
+  .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .projects-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}
