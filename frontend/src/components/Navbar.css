@@ -163,12 +163,6 @@
   color: var(--color-accent);
 }
 
-.mobile-nav-index {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--color-text-muted);
-}
-
 .mobile-nav-contact {
   margin-top: 1.15rem;
   align-self: flex-start;

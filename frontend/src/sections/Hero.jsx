@@ -59,6 +59,10 @@ export default function Hero({ onOpenContact }) {
                 src={portraitImg}
                 alt="Portrait of Tanvi Singla"
                 className="hero-portrait-img"
+                width="1200"
+                height="1600"
+                fetchPriority="high"
+                decoding="async"
               />
             </div>
           </div>
