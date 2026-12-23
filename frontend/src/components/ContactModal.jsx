@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { ArrowRight, Check, Copy, Mail, X } from "lucide-react";
+import { submitContactMessage } from "../services/api.js";
 import "./ContactModal.css";
 
 const INITIAL_FORM = {
@@ -9,10 +10,24 @@ const INITIAL_FORM = {
   message: "",
 };
 
-// Reusable pop-up modal that receives props from its parent (App.jsx).
+function buildMailtoUrl(recipientEmail, form) {
+  const subjectText = form.subject.trim() || `Portfolio Inquiry from ${form.name.trim()}`;
+  const bodyText = [
+    form.message.trim(),
+    "",
+    `— ${form.name.trim()} (${form.email.trim()})`,
+  ].join("\n");
+
+  return `mailto:${encodeURIComponent(recipientEmail)}?subject=${encodeURIComponent(
+    subjectText
+  )}&body=${encodeURIComponent(bodyText)}`;
+}
+
+// Reusable pop-up modal wired to FastAPI POST /api/v1/contact with mailto fallback.
 export default function ContactModal({ isOpen, onClose, recipientEmail }) {
   const [form, setForm] = useState(INITIAL_FORM);
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState("idle"); // "idle" | "sending" | "success" | "error"
+  const [feedback, setFeedback] = useState("");
   const [copied, setCopied] = useState(false);
 
   // Close with Escape key and lock background scrolling while modal is open.
@@ -33,31 +48,49 @@ export default function ContactModal({ isOpen, onClose, recipientEmail }) {
     };
   }, [isOpen, onClose]);
 
-  // Don't draw anything in the DOM when closed.
   if (!isOpen) return null;
 
   function handleChange(event) {
     const { name, value } = event.target;
     setForm((prev) => ({ ...prev, [name]: value }));
-    if (submitted) setSubmitted(false);
+    if (status === "success" || status === "error") {
+      setStatus("idle");
+      setFeedback("");
+    }
   }
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
+    setStatus("sending");
+    setFeedback("");
 
-    const subjectText = form.subject.trim() || `Portfolio Inquiry from ${form.name.trim()}`;
-    const bodyText = [
-      form.message.trim(),
-      "",
-      `— ${form.name.trim()} (${form.email.trim()})`,
-    ].join("\n");
+    try {
+      const data = await submitContactMessage({
+        name: form.name,
+        email: form.email,
+        subject: form.subject,
+        message: form.message,
+      });
+      setStatus("success");
+      setFeedback(data.message || "Message received successfully.");
+      setForm(INITIAL_FORM);
+    } catch (error) {
+      setStatus("error");
 
-    const mailtoUrl = `mailto:${encodeURIComponent(recipientEmail)}?subject=${encodeURIComponent(
-      subjectText
-    )}&body=${encodeURIComponent(bodyText)}`;
+      // Show FastAPI/Pydantic validation message if available (HTTP 422).
+      const detail = error.response?.data?.detail;
+      if (Array.isArray(detail) && detail[0]?.msg) {
+        setFeedback(detail[0].msg.replace(/^Value error,\s*/i, ""));
+      } else {
+        setFeedback(
+          "Could not reach the backend API right now. You can open your email app instead with your message pre-filled."
+        );
+      }
+    }
+  }
 
-    window.location.href = mailtoUrl;
-    setSubmitted(true);
+  function handleMailtoFallback() {
+    window.location.href = buildMailtoUrl(recipientEmail, form);
   }
 
   async function handleCopyEmail() {
@@ -66,12 +99,13 @@ export default function ContactModal({ isOpen, onClose, recipientEmail }) {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      // Fallback ignored if browser blocks clipboard access
+      // Ignore if browser blocks clipboard access
     }
   }
 
   function handleClose() {
-    setSubmitted(false);
+    setStatus("idle");
+    setFeedback("");
     onClose();
   }
 
@@ -83,7 +117,6 @@ export default function ContactModal({ isOpen, onClose, recipientEmail }) {
       aria-labelledby="contact-modal-title"
       onClick={handleClose}
     >
-      {/* stopPropagation prevents clicks inside the card from closing the modal */}
       <div className="modal-card" onClick={(event) => event.stopPropagation()}>
         <div className="modal-head">
           <div>
@@ -104,8 +137,7 @@ export default function ContactModal({ isOpen, onClose, recipientEmail }) {
         </div>
 
         <p className="modal-sub">
-          Write your message below and it will open your email app pre-filled to send directly to{" "}
-          <strong>Tanvi Singla</strong>.
+          Write your message below to send it directly to <strong>Tanvi Singla</strong>.
         </p>
 
         <div className="modal-email-strip">
@@ -138,6 +170,7 @@ export default function ContactModal({ isOpen, onClose, recipientEmail }) {
                 value={form.name}
                 onChange={handleChange}
                 placeholder="Your name"
+                minLength={2}
                 required
               />
             </label>
@@ -163,6 +196,7 @@ export default function ContactModal({ isOpen, onClose, recipientEmail }) {
               value={form.subject}
               onChange={handleChange}
               placeholder="Internship / Collaboration / Hello"
+              minLength={2}
               required
             />
           </label>
@@ -175,20 +209,37 @@ export default function ContactModal({ isOpen, onClose, recipientEmail }) {
               value={form.message}
               onChange={handleChange}
               placeholder="Hi Tanvi, I came across your portfolio..."
+              minLength={10}
               required
             />
           </label>
 
-          {submitted && (
+          {status === "success" && (
             <p className="modal-feedback" role="status">
-              Opening your email app with your message pre-filled. (In Phase 5, we&apos;ll upgrade
-              this to send directly through FastAPI!)
+              {feedback}
             </p>
           )}
 
+          {status === "error" && (
+            <div className="modal-feedback modal-feedback-error" role="alert">
+              <p>{feedback}</p>
+              <button
+                type="button"
+                className="modal-fallback-btn"
+                onClick={handleMailtoFallback}
+              >
+                Open Email App Instead →
+              </button>
+            </div>
+          )}
+
           <div className="modal-actions">
-            <button type="submit" className="btn btn-primary modal-submit-btn">
-              <span>Send Message</span>
+            <button
+              type="submit"
+              className="btn btn-primary modal-submit-btn"
+              disabled={status === "sending"}
+            >
+              <span>{status === "sending" ? "Sending..." : "Send Message"}</span>
               <ArrowRight size={15} aria-hidden="true" />
             </button>
             <button type="button" className="btn btn-outline" onClick={handleClose}>
