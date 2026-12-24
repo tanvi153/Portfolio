@@ -191,18 +191,6 @@ export default function ProjectModal({ project, onClose }) {
               ) : (
                 <span className="project-link muted">Repo soon</span>
               )}
-
-              {project.docsUrl && (
-                <a
-                  href={project.docsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-outline"
-                >
-                  <span>API Docs</span>
-                  <ArrowUpRight size={15} aria-hidden="true" />
-                </a>
-              )}
             </div>
 
             <button type="button" className="btn btn-outline" onClick={onClose}>

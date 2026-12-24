@@ -58,7 +58,6 @@ export const PROJECTS = [
     ],
     githubUrl: "https://github.com/tanvi153/ECIE_SYSTEM",
     liveUrl: "https://ecie-platform.onrender.com/login",
-    docsUrl: "https://ecie-platform.onrender.com/docs",
   },
   {
     id: "diabetes-risk-screening",
