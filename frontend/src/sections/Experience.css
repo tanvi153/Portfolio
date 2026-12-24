@@ -126,7 +126,12 @@
   margin-top: 1.15rem;
 }
 
-/* ── Certifications (1×4 single row on desktop, 2×2 tablet, 1-col phone) ── */
+/* ── Certifications (1×5 wide desktop row, Hackathon centered at #3) ────── */
+.cert-wide-wrap {
+  width: min(1480px, calc(100% - 2.5rem));
+  margin-inline: auto;
+}
+
 .cert-group {
   margin-top: 2.35rem;
 }
@@ -152,10 +157,14 @@
   }
 }
 
-@media (min-width: 1140px) {
+@media (min-width: 1180px) {
+  .cert-wide-wrap {
+    width: min(1480px, calc(100% - 3rem));
+  }
+
   .cert-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 1.15rem;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1.1rem;
   }
 }
 

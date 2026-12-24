@@ -135,6 +135,92 @@
   color: var(--color-text-muted);
 }
 
+/* Optional live demo credentials box */
+.pm-demo-box {
+  margin-top: 1.2rem;
+  padding: 1rem 1.05rem;
+  border-radius: 14px;
+  border: 1px solid rgba(35, 78, 63, 0.25);
+  background-color: var(--color-accent-soft);
+}
+
+.pm-demo-box .eyebrow {
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.pm-cred-grid {
+  margin-top: 0.7rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.6rem;
+}
+
+@media (min-width: 600px) {
+  .pm-cred-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.pm-cred-item {
+  padding: 0.62rem 0.72rem;
+  border-radius: 10px;
+  border: var(--border-hairline);
+  background-color: var(--color-surface);
+  display: grid;
+  gap: 0.3rem;
+}
+
+.pm-cred-role {
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.pm-cred-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.pm-cred-line code {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--color-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pm-mini-copy {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: var(--border-hairline);
+  background-color: var(--color-bg);
+  color: var(--color-text-secondary);
+  flex-shrink: 0;
+  transition: border-color var(--ease-calm), color var(--ease-calm);
+}
+
+.pm-mini-copy:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.pm-demo-note {
+  margin: 0.7rem 0 0;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+
 .pm-sections {
   margin-top: 1.35rem;
   display: grid;

@@ -2,6 +2,7 @@ import beeskilledCert from "../assets/certificates/beeskilled.jpg";
 import brainhubCert from "../assets/certificates/brainhub.jpg";
 import certedCert from "../assets/certificates/certed-ml-devops.jpg";
 import ducatCert from "../assets/certificates/ducat-nlp-rag.jpg";
+import codexCert from "../assets/certificates/codex-hackathon.jpg";
 import bharatXrCert from "../assets/certificates/bharatxr-ar.jpg";
 import metaverseCert from "../assets/certificates/metaverse-ar-vr.jpg";
 
@@ -72,6 +73,20 @@ export const CERTIFICATIONS = [
       title: "1-Day Workshop on NLP and RAG",
       issuer: "DUCAT × PIET, Panipat · 15 September 2025",
       image: ducatCert,
+    },
+  },
+  {
+    id: "codex-hackathon",
+    title: "CodeX 2.0 Hackathon (Team Bytecare)",
+    issuer: "Hackingly × PIET, Panipat",
+    type: "36-Hour Hackathon · Certificate of Participation",
+    period: "12 Aug 2025 – 13 Aug 2025",
+    summary:
+      "Participated with team Bytecare in CodeX 2.0 2025, a 36-hour hackathon organized by Hackingly in association with PIET, Panipat.",
+    certificate: {
+      title: "CodeX 2.0 2025 — 36-Hour Hackathon",
+      issuer: "Hackingly × PIET, Panipat · 12–13 August 2025",
+      image: codexCert,
     },
   },
   {

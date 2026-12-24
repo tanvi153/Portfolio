@@ -1,8 +1,10 @@
-import { useEffect } from "react";
-import { ArrowUpRight, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ArrowUpRight, Check, Copy, X } from "lucide-react";
 import "./ProjectModal.css";
 
 export default function ProjectModal({ project, onClose }) {
+  const [copiedKey, setCopiedKey] = useState("");
+
   // Close on Escape key and lock background scrolling while modal is open.
   useEffect(() => {
     if (!project) return;
@@ -22,6 +24,16 @@ export default function ProjectModal({ project, onClose }) {
   }, [project, onClose]);
 
   if (!project) return null;
+
+  async function handleCopy(key, value) {
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopiedKey(key);
+      setTimeout(() => setCopiedKey(""), 1800);
+    } catch {
+      // Ignore if clipboard access is blocked
+    }
+  }
 
   return (
     <div
@@ -69,6 +81,50 @@ export default function ProjectModal({ project, onClose }) {
             </div>
           )}
 
+          {project.demoCredentials?.length > 0 && (
+            <div className="pm-demo-box">
+              <span className="eyebrow">Live Demo Access</span>
+              <div className="pm-cred-grid">
+                {project.demoCredentials.map((cred) => (
+                  <div key={cred.role} className="pm-cred-item">
+                    <span className="pm-cred-role">{cred.role}</span>
+                    <div className="pm-cred-line">
+                      <code>{cred.username}</code>
+                      <button
+                        type="button"
+                        className="pm-mini-copy"
+                        onClick={() => handleCopy(`${cred.role}-u`, cred.username)}
+                        aria-label={`Copy ${cred.role} username`}
+                      >
+                        {copiedKey === `${cred.role}-u` ? (
+                          <Check size={12} aria-hidden="true" />
+                        ) : (
+                          <Copy size={12} aria-hidden="true" />
+                        )}
+                      </button>
+                    </div>
+                    <div className="pm-cred-line">
+                      <code>{cred.password}</code>
+                      <button
+                        type="button"
+                        className="pm-mini-copy"
+                        onClick={() => handleCopy(`${cred.role}-p`, cred.password)}
+                        aria-label={`Copy ${cred.role} password`}
+                      >
+                        {copiedKey === `${cred.role}-p` ? (
+                          <Check size={12} aria-hidden="true" />
+                        ) : (
+                          <Copy size={12} aria-hidden="true" />
+                        )}
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              {project.demoNote && <p className="pm-demo-note">{project.demoNote}</p>}
+            </div>
+          )}
+
           <div className="pm-sections">
             <div className="pm-block">
               <span className="eyebrow">Problem Statement</span>
@@ -108,12 +164,26 @@ export default function ProjectModal({ project, onClose }) {
 
           <div className="pm-actions">
             <div className="pm-links">
+              {project.liveUrl ? (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-primary"
+                >
+                  <span>Live Demo</span>
+                  <ArrowUpRight size={15} aria-hidden="true" />
+                </a>
+              ) : (
+                <span className="project-link muted">Demo soon</span>
+              )}
+
               {project.githubUrl ? (
                 <a
                   href={project.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn btn-primary"
+                  className="btn btn-outline"
                 >
                   <span>GitHub Repo</span>
                   <ArrowUpRight size={15} aria-hidden="true" />
@@ -122,18 +192,16 @@ export default function ProjectModal({ project, onClose }) {
                 <span className="project-link muted">Repo soon</span>
               )}
 
-              {project.liveUrl ? (
+              {project.docsUrl && (
                 <a
-                  href={project.liveUrl}
+                  href={project.docsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn-outline"
                 >
-                  <span>Live Demo</span>
+                  <span>API Docs</span>
                   <ArrowUpRight size={15} aria-hidden="true" />
                 </a>
-              ) : (
-                <span className="project-link muted">Demo soon</span>
               )}
             </div>
 

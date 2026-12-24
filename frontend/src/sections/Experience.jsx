@@ -57,8 +57,10 @@ export default function Experience() {
             </article>
           ))}
         </div>
+      </div>
 
-        {/* Certifications (2x2 balanced grid) */}
+      {/* Certifications (1×5 wide row with CodeX Hackathon centered) */}
+      <div className="cert-wide-wrap">
         <div className="cert-group">
           <div className="cert-head">
             <Award size={16} aria-hidden="true" />
