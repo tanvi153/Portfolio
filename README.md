@@ -61,6 +61,41 @@ backend/.venv/bin/python -m uvicorn app.main:app --app-dir backend --reload
 ```
 Health check: `http://127.0.0.1:8000/health` · Docs: `http://127.0.0.1:8000/docs`
 
+Run tests:
+```bash
+cd backend
+.venv/bin/python -m pytest -v
+```
+
+### Run Backend with Docker
+```bash
+cd backend
+docker build -t tanvi-portfolio-api .
+docker run --rm -p 8000:8000 tanvi-portfolio-api
+```
+
+## Deployment Checklist
+
+### 1. Deploy Backend (Render / Railway / Fly.io using `backend/Dockerfile`)
+- Root Directory: `backend`
+- Environment variables:
+  - `CORS_ORIGINS=https://your-portfolio.vercel.app`
+  - `SMTP_HOST=smtp.gmail.com`
+  - `SMTP_PORT=587`
+  - `SMTP_USER=your-gmail@gmail.com`
+  - `SMTP_PASSWORD=your-16-char-gmail-app-password`
+  - `CONTACT_TO_EMAIL=tanvisingla0906@gmail.com`
+- Health check path: `/health`
+
+*(Never paste your normal Gmail password — enable 2-Step Verification and create an App Password in Google Account → Security → App passwords.)*
+
+### 2. Deploy Frontend (Vercel)
+- Import `https://github.com/tanvi153/Portfolio`
+- Root Directory: `frontend`
+- Build Command: `npm run build` · Output Directory: `dist`
+- Environment variable: `VITE_API_URL=https://your-backend-url.onrender.com`
+- After first deploy, copy the live Vercel URL into the backend’s `CORS_ORIGINS` env var.
+
 ## Links
 - **GitHub:** https://github.com/tanvi153
 - **LinkedIn:** https://www.linkedin.com/in/tanvi153/

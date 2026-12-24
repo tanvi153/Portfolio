@@ -77,10 +77,12 @@ export default function ContactModal({ isOpen, onClose, recipientEmail }) {
     } catch (error) {
       setStatus("error");
 
-      // Show FastAPI/Pydantic validation message if available (HTTP 422).
+      // Show FastAPI validation (422) or email delivery (502) detail if provided.
       const detail = error.response?.data?.detail;
       if (Array.isArray(detail) && detail[0]?.msg) {
         setFeedback(detail[0].msg.replace(/^Value error,\s*/i, ""));
+      } else if (typeof detail === "string" && detail.trim()) {
+        setFeedback(detail);
       } else {
         setFeedback(
           "Could not reach the backend API right now. You can open your email app instead with your message pre-filled."
